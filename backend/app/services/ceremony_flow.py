@@ -9,7 +9,7 @@ class CeremonyFlowService(BaseModuleService):
     ENTITY = "流程环节"
     OPERATION_TERM = "编排流程"
     ACTION_HOLD = None
-    LIST_FIELDS = ["环节名称", "预定时间", "负责人选", "道具需求", "登记编号", "负责人", "生效版本", "备注说明"]
+    LIST_FIELDS = ["环节名称", "预定时间", "负责人选", "道具需求", "开场凭据", "现场状态", "登记编号", "负责人", "生效版本", "备注说明"]
     REQUIRED_FIELDS = ["环节名称", "预定时间", "负责人选"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"编排流程": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}

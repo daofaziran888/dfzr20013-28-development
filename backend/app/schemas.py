@@ -29,3 +29,41 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class CredentialPayload(BaseModel):
+    values: dict[str, Any] = Field(default_factory=dict)
+
+
+class AbsencePayload(BaseModel):
+    staff: str
+    backup_eta_minutes: int = 0
+    original_wait_minutes: int = 0
+
+
+class AbsenceIdPayload(BaseModel):
+    absence_id: int
+
+
+class ApprovalPayload(BaseModel):
+    absence_id: int
+    variant: str
+    controller: str | None = None
+
+
+class StepPayload(BaseModel):
+    step_code: str
+    staff: str
+    qualification_code: str | None = None
+
+
+class OpenRequestPayload(BaseModel):
+    absence_id: int
+    variant: str
+    mode: str
+    controller: str | None = None
+
+
+class BackupSigninPayload(BaseModel):
+    staff: str
+    qualification_code: str | None = None

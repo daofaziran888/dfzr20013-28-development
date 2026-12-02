@@ -218,6 +218,18 @@ export const MODULES: ModuleMeta[] = [
     actionTargets: {"完成结算": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
     metrics: ["收尾记录总数", "待确认记录", "已确认记录"],
   },
+  {
+    key: "qualification",
+    name: "人员资质授权",
+    entity: "资质授权",
+    desc: "登记现场人员的实际能力授权，开场准备凭据凭此核验复杂头饰等佩饰步骤能否由该人员确认。",
+    fields: ["人员姓名", "资质编号", "授权环节", "授权步骤", "有效期至", "登记编号", "负责人", "生效版本", "备注说明"],
+    statuses: ["草稿", "待确认", "已确认", "已撤回"],
+    actions: ["确认授权", "提交确认", "撤回记录"],
+    hold: null,
+    actionTargets: {"确认授权": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
+    metrics: ["授权记录总数", "待确认授权", "已确认授权"],
+  },
 ]
 
 export const MODULE_BY_KEY: Map<string, ModuleMeta> = new Map(
